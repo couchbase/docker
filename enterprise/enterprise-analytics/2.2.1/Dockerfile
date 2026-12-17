@@ -107,7 +107,7 @@ RUN set -ex \
            '    with open(where(), encoding="ascii") as data:' \
            '        return data.read()' \
            >> core.py \
-    && [ -z "$(find /opt/enterprise-analytics/lib/python/interp/lib -name cacert.pem)" ]
+    && [ -z "$(find /opt/enterprise-analytics/lib/python/interp -type f -name cacert.pem)" ]
 
 # Add bootstrap script
 COPY scripts/entrypoint.sh /

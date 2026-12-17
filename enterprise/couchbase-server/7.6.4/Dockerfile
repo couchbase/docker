@@ -112,7 +112,8 @@ RUN set -ex \
         fi
 
 # Point the bundled Python certifi at the system CA bundle, as Debian does
-# (python-pip debian/patches/certifi-debian-ca-certificates.patch)
+# (python-pip debian/patches/certifi-debian-ca-certificates.patch),
+# and likewise the CA bundle in the bundled Python's ssl directory
 RUN set -ex \
     && CA_CERTS=/etc/ssl/certs/ca-certificates.crt \
     && [ -s "${CA_CERTS}" ] \
@@ -129,7 +130,8 @@ RUN set -ex \
            '    with open(where(), encoding="ascii") as data:' \
            '        return data.read()' \
            >> core.py \
-    && [ -z "$(find /opt/couchbase/lib/python/interp/lib -name cacert.pem)" ]
+    && ln -sf "${CA_CERTS}" /opt/couchbase/lib/python/interp/ssl/cacert.pem \
+    && [ -z "$(find /opt/couchbase/lib/python/interp -type f -name cacert.pem)" ]
 
 # Add bootstrap script
 COPY scripts/entrypoint.sh /
